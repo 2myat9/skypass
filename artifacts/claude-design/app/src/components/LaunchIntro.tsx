@@ -60,20 +60,17 @@ function PaperBody({ i }: { i: number }) {
     </div>
   );
   if (i === 2) return (
-    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", height: "100%", padding: 14, gap: 14 }}>
-      <div style={{ borderRadius: 4, background: "linear-gradient(160deg, #a2c7ff, #f6d9a4 70%, #f39aa8)", position: "relative", overflow: "hidden" }}>
-        <svg viewBox="0 0 100 120" width="100%" height="100%" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-          <circle cx="68" cy="40" r="14" fill="#fff4d6" />
-          <path d="M0 90 L22 62 L38 80 L56 52 L80 84 L100 70 L100 120 L0 120Z" fill="#7b1e2b" opacity=".85" />
-          <path d="M0 104 Q25 96 50 104 T100 104 V120 H0Z" fill="#1d5fd1" opacity=".7" />
-        </svg>
+    <div className="li-postcard">
+      <div className="li-postcard-photo">
+        <img src={`${import.meta.env.BASE_URL}htoo-postcard.webp`} alt="Golden Gate Bridge beneath a swirling starry sky" draggable={false} />
       </div>
-      <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-        <div style={{ alignSelf: "flex-end", width: 40, height: 48, border: "1.5px dashed #d0365a", borderRadius: 3, display: "grid", placeItems: "center" }}>
+      <div className="li-postcard-note">
+        <div style={{ alignSelf: "flex-end", flexShrink: 0, width: 36, height: 42, border: "1.5px dashed #d0365a", borderRadius: 3, display: "grid", placeItems: "center" }}>
           <CoverGlobe width={26} height={27} strokeWidth={3} />
         </div>
-        <div style={{ fontStyle: "italic", fontSize: 16, fontWeight: 500, color: "var(--ink-2)" }}>wish you were here</div>
-        <div className="li-blank" /><div className="li-blank" /><div className="li-blank" />
+        <div style={{ fontStyle: "italic", fontSize: 16, lineHeight: 1.15, fontWeight: 500, color: "var(--ink-2)" }}>wish you were here</div>
+        <div className="li-postcard-from">postcard from Htoo</div>
+        <div className="li-blank" /><div className="li-blank" />
       </div>
     </div>
   );
@@ -89,16 +86,35 @@ function PaperBody({ i }: { i: number }) {
   return (
     <div style={{ height: "100%", position: "relative", overflow: "hidden", borderRadius: "inherit", background: "#f1f5f0" }}>
       <svg viewBox="0 0 270 200" width="100%" height="100%" aria-hidden="true">
-        <path d="M0 40 C60 30 90 70 150 55 S240 20 270 40" fill="none" stroke="#a2c7ff" strokeWidth="10" />
-        <path d="M-10 150 C40 120 90 170 140 140 S220 110 280 150" fill="none" stroke="rgba(27,23,18,0.12)" strokeWidth="1" />
-        <path d="M-10 165 C40 135 90 185 140 155 S220 125 280 165" fill="none" stroke="rgba(27,23,18,0.12)" strokeWidth="1" />
+        <path d="M-20 85 Q5 35 58 54 T127 113 Q151 164 98 189 T-20 174Z" fill="#e1eadb" />
+        <path d="M151 117 Q178 72 238 82 T291 154 L288 210 H164Z" fill="#e7ead5" />
+        <g fill="none" stroke="#8b9e7a" strokeWidth=".8" opacity=".65">
+          {[1, .84, .68, .52, .36, .2].map((s, k) => (
+            <g key={k}>
+              <path transform={`translate(53 119) scale(${s})`} d="M-90-15 C-72-66-17-76 19-58 S88-9 69 30 17 83-29 64-107 33-90-15Z" />
+              <path transform={`translate(228 134) rotate(-20) scale(${s})`} d="M-73-14 C-57-59-12-68 21-49 S80-8 66 28 20 67-16 51-87 20-73-14Z" />
+              <path transform={`translate(157 -4) scale(${s})`} d="M-68-12 C-50-47 2-57 32-31 S75 24 38 42-15 44-45 25-83 15-68-12Z" />
+            </g>
+          ))}
+        </g>
+        <path d="M-10 39 C55 20 89 79 150 56 S234 17 280 40" fill="none" stroke="#729dc5" strokeWidth="13" />
+        <path d="M-10 39 C55 20 89 79 150 56 S234 17 280 40" fill="none" stroke="#b3d4ec" strokeWidth="10" />
+        <path d="M92 39l-5 19m13-17-5 19" fill="none" stroke="#fdf8e9" strokeWidth="2" />
+        <path d="M-5 175 Q55 135 87 104 T166 91 Q199 83 278 107" fill="none" stroke="#fffdf2" strokeWidth="4" />
+        <path d="M-5 175 Q55 135 87 104 T166 91 Q199 83 278 107" fill="none" stroke="#c9bfa6" strokeWidth=".8" />
         <path d="M40 160 C80 110 140 120 200 60" fill="none" stroke="#d0365a" strokeWidth="2" strokeDasharray="3 6" strokeLinecap="round" />
         <circle cx="40" cy="160" r="5" fill="#1b1712" />
         <path d="M200 46 l8 14 h-16z" fill="#7b1e2b" />
         <text x="214" y="64" fontFamily="Geist Mono, monospace" fontSize="10" fill="#5d5446">X</text>
+        <g transform="translate(246 24)" stroke="#5d6655" strokeWidth="1" fill="none">
+          <path d="M0 19V1m-4 5L0 0l4 6" />
+          <text x="0" y="-4" textAnchor="middle" stroke="none" fill="#5d6655" fontFamily="Geist Mono, monospace" fontSize="7">N</text>
+        </g>
+        <path d="M15 178v4h34v-4m-17 0v4" fill="none" stroke="#5d6655" strokeWidth="1" />
+        <text x="16" y="193" fontFamily="Geist Mono, monospace" fontSize="7" fill="#5d6655">1 km</text>
       </svg>
       <span className="li-mono" style={{ position: "absolute", left: 14, top: 12 }}>somewhere new</span>
-      <span style={{ position: "absolute", right: 14, bottom: 12, fontSize: 14, fontWeight: 500, color: "var(--ink-2)" }}>route not yet drawn</span>
+      <span style={{ position: "absolute", right: 10, bottom: 10, padding: "2px 5px", background: "#f1f5f0e8", borderRadius: 3, fontSize: 14, fontWeight: 500, color: "var(--ink-2)" }}>where to next??</span>
     </div>
   );
 }
@@ -305,11 +321,7 @@ export default function LaunchIntro({ onComplete }: { onComplete: () => void }) 
         </div>
       </div>
       <div className="li-hud">
-        <div className="li-count" data-testid="status-papers-left">
-          <span className="li-dots" aria-hidden="true">{Array.from({ length: TOTAL }, (_, k) => <span key={k} className={`li-dot${k < remaining ? "" : " off"}`} />)}</span>
-          <span><span key={remaining} className={`li-num${cleared ? " bump" : ""}`}>{remaining}</span> {remaining === 1 ? "paper" : "papers"} left</span>
-        </div>
-        <p className="li-help">swipe the papers away to find your passport</p>
+        <p className="li-help">try swiping the papers away</p>
       </div>
       <div className="li-sr" aria-live="polite">{announce}</div>
     </div>
