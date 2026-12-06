@@ -54,7 +54,8 @@
 .li-postcard-from { font-size: 11px; line-height: 1.3; color: var(--maroon); }
 .li-postcard-note .li-blank { height: 12px; flex-shrink: 0; }
 .li-mono { font-family: var(--mono); letter-spacing: 0.08em; text-transform: uppercase; font-size: 10px; color: var(--muted-2); }
-.li-ticket { display: grid; grid-template-columns: 1fr 64px; height: 100%; }
+.li-ticket { position: relative; display: grid; grid-template-columns: 1fr 64px; height: 100%; overflow: hidden; border-radius: inherit; }
+.li-ticket-paws { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--maroon); opacity: .2; pointer-events: none; }
 .li-ticket-main { padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 10px; border-right: 2px dashed rgba(27,23,18,0.2); }
 .li-ticket-stub { padding: 16px 10px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 9px) center 70% / 40px 46px no-repeat; }
 .li-blank { border-bottom: 1px solid rgba(27,23,18,0.35); height: 22px; }

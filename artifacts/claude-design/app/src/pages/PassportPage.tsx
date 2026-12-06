@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { useSearch } from "wouter";
-import { BottomNav, ErrorState, RoundLink, Skel, Tile, Chip } from "../components/ui";
+import { BottomNav, ErrorState, RoundLink, Skel, Tile } from "../components/ui";
 import { PassportBook } from "../components/Passport";
 import { GearIcon } from "../components/icons";
 import { sortFlights, useCountryMap, useFlights, useProfile, useStats } from "../lib/queries";
@@ -25,7 +25,7 @@ export default function PassportPage() {
             <span style={{ fontSize: 13, color: "var(--muted)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>hi {profile.data?.name ?? "there"} —</span>
             <h1 style={{ margin: 0, fontSize: 30, fontWeight: 500, lineHeight: 1.05, letterSpacing: "-0.035em" }}>my passport</h1>
           </div>
-          <div style={{ display: "flex", alignItems: "center", gap: 8 }}><Chip style={{ height: 28, alignSelf: "center" }}>all time</Chip><RoundLink href="/settings" label="settings"><GearIcon /></RoundLink></div>
+          <RoundLink href="/settings" label="settings"><GearIcon /></RoundLink>
         </div>
         <div className="tiles3">
           <Tile value={stats.data ? fmtK(stats.data.totalDistanceKm) : "—"} label="km flown" testId="text-km" />

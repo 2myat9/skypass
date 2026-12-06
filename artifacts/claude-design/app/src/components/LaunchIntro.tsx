@@ -43,15 +43,30 @@ function PaperBody({ i }: { i: number }) {
         </div>
       </div>
       <div className="li-ticket-stub"><span className="li-mono" style={{ writingMode: "vertical-rl" }}>keep this</span></div>
+      <svg className="li-ticket-paws" viewBox="0 0 290 170" aria-hidden="true" focusable="false">
+        {[
+          "translate(92 151) rotate(-25) scale(.85)",
+          "translate(153 91) rotate(18)",
+          "translate(231 35) rotate(-28) scale(.9)",
+        ].map(transform => (
+          <g key={transform} transform={transform}>
+            <ellipse cx="-10" cy="-5" rx="4" ry="5.5" transform="rotate(-28 -10 -5)" />
+            <ellipse cx="-4" cy="-13" rx="3.8" ry="5.2" transform="rotate(-9 -4 -13)" />
+            <ellipse cx="5" cy="-13" rx="3.8" ry="5.2" transform="rotate(13 5 -13)" />
+            <ellipse cx="11" cy="-5" rx="4" ry="5.5" transform="rotate(30 11 -5)" />
+            <path d="M-9 5C-8 1-5 0-3-3Q0-7 3-3C5 0 9 1 10 5C12 12 6 14 1 11C-4 14-12 12-9 5Z" />
+          </g>
+        ))}
+      </svg>
     </div>
   );
   if (i === 1) return (
-    <div className="li-lined" style={{ height: "100%", padding: "18px 20px", position: "relative" }}>
+    <div className="li-lined" style={{ height: "100%", padding: "18px 16px", position: "relative" }}>
       <span className="li-tape" />
-      <div style={{ fontSize: 20, fontWeight: 600, marginBottom: 6 }}>before you go</div>
-      {["charger (the long one)", "socks, more than you think", "a pen for the forms", "room for souvenirs", "curiosity"].map((t, k) => (
+      <div style={{ fontSize: 20, fontWeight: 600, marginBottom: 6 }}>packing list</div>
+      {["charger (the long one)", "socks, more than you think", "a pen for the forms", "room for snacks to bring back", "heated eye patches"].map((t, k) => (
         <div key={t} style={{ display: "flex", alignItems: "center", gap: 8, height: 26, fontSize: 14, color: "var(--ink-2)" }}>
-          <span style={{ width: 12, height: 12, border: "1.4px solid var(--ink-2)", borderRadius: 3, display: "grid", placeItems: "center" }}>
+          <span style={{ width: 12, height: 12, flexShrink: 0, border: "1.4px solid var(--ink-2)", borderRadius: 3, display: "grid", placeItems: "center" }}>
             {k < 3 && <svg width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 5.5l2.5 2.5 4.5-6" fill="none" stroke="#1d5fd1" strokeWidth="1.8" strokeLinecap="round" /></svg>}
           </span>
           <span style={{ textDecoration: k < 3 ? "line-through" : "none", textDecorationColor: "rgba(29,95,209,0.6)" }}>{t}</span>
