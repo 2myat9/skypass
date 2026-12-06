@@ -32,7 +32,7 @@ export default function Settings() {
 
   return (
     <main className="screen screen-enter">
-      <div style={{ display: "flex", alignItems: "center", gap: 14 }}><BackButton href="/passport" /><Chip>settings</Chip></div>
+      <div style={{ display: "flex", alignItems: "center", gap: 14 }}><BackButton href="/passport" /><Chip style={{ alignSelf: "center" }}>settings</Chip></div>
       <h1 className="h1">passport details</h1>
       <ProfilePhotoSettings photoPath={profile.data.photoPath} name={profile.data.name} />
       <label style={{ display: "flex", flexDirection: "column", gap: 6 }}>
