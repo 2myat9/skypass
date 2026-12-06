@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link } from "wouter";
 import type { Flight, Profile, TravelStats } from "@workspace/api-client-react";
+import ProfilePhoto from "./ProfilePhoto";
 import { CoverGlobe, ChipMark } from "./PassportCover";
 import { DepartedStamp, FittedStamp, type StampData } from "./stamps";
 import { ChevronLeft, ChevronRight, Plane, PlusIcon } from "./icons";
@@ -66,9 +67,7 @@ export function PassportBook({ profile, flights, stats, homeName, newestId }: { 
     <div className="pp-page" style={{ backgroundImage: "repeating-linear-gradient(135deg, rgba(42,89,209,0.04) 0 1px, rgba(0,0,0,0) 1px 7px)", display: "flex", flexDirection: "column" }}>
       <div style={{ display: "flex", justifyContent: "space-between", padding: "18px 22px 0", fontFamily: "var(--mono)", fontSize: 10, letterSpacing: "0.12em", textTransform: "uppercase", color: "#6d6455" }}><span>sky passport</span><span>type p</span></div>
       <div style={{ display: "flex", gap: 16, padding: "18px 22px 0" }}>
-        <div style={{ flexShrink: 0, width: 96, height: 120, borderRadius: 6, backgroundImage: "linear-gradient(#dfe9fb, #c9d9f5)", border: "1px solid rgba(27,23,18,0.25)", display: "flex", alignItems: "flex-end", justifyContent: "center", overflow: "hidden" }}>
-          <svg aria-hidden="true" width="80" height="96" viewBox="0 0 80 96" fill="#9db4dd"><circle cx="40" cy="38" r="18" /><path d="M8 96c2-22 16-34 32-34s30 12 32 34z" /></svg>
-        </div>
+        <ProfilePhoto photoPath={profile.photoPath} name={profile.name} />
         <div style={{ display: "flex", flexDirection: "column", gap: 8, minWidth: 0 }}>
           {[["name", profile.name], ["home base", homeName], ["issued", fmtDate(profile.issuedOn)]].map(([k, v]) => <div key={k} style={{ display: "flex", flexDirection: "column", minWidth: 0 }}><span style={lbl}>{k}</span><span style={{ fontSize: 16, fontWeight: 500, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{v.toLowerCase()}</span></div>)}
         </div>

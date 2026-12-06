@@ -5,6 +5,7 @@
  * Sky Passport personal travel journal
  * OpenAPI spec version: 1.0.0
  */
+import type { ProfileInputPhotoPath } from './profileInputPhotoPath';
 
 export interface ProfileInput {
   /**
@@ -12,6 +13,7 @@ export interface ProfileInput {
      * @maxLength 40
      */
   name?: string;
+  photoPath?: ProfileInputPhotoPath;
   /**
      * @minLength 2
      * @maxLength 2

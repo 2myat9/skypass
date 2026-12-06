@@ -14,6 +14,8 @@ import {
   airports, countries, countryByCode, preview, normalizeFlight,
   normalizeYear, enrichFlight, calculateStats, TravelInputError,
 } from "../lib/travel";
+import profilePhotoRouter from "./profilePhoto";
+import { ownedPhotoPath, photoFile } from "../lib/profilePhotoStorage";
 
 const router: IRouter = Router();
 
@@ -65,6 +67,8 @@ async function ensureProfile(userId: string) {
   return profile;
 }
 
+router.use(profilePhotoRouter);
+
 router.get("/profile", async (_req, res): Promise<void> => {
   const profile = await ensureProfile(res.locals.userId);
   res.json(GetProfileResponse.parse(profile));
@@ -88,6 +92,9 @@ router.patch("/profile", async (req, res): Promise<void> => {
   }
   const [profile] = await db.update(passportProfiles).set({ ...data, updatedAt: new Date() })
     .where(eq(passportProfiles.userId, res.locals.userId)).returning();
+  if (data.photoPath !== undefined && ownedPhotoPath(existing.photoPath, res.locals.userId)) {
+    await photoFile(existing.photoPath).delete({ ignoreNotFound: true }).catch(err => req.log.warn({ err }, "Unable to clean up removed portrait"));
+  }
   res.json(UpdateProfileResponse.parse(profile));
 });
 

@@ -8,6 +8,8 @@
 
 export interface Profile {
   name: string;
+  /** default, none, or a private uploaded object path */
+  photoPath: string;
   /** @nullable */
   homeCountry: string | null;
   onboardingComplete: boolean;

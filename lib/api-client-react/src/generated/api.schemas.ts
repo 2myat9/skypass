@@ -11,11 +11,21 @@ export interface HealthStatus {
 
 export interface Profile {
   name: string;
+  /** default, none, or a private uploaded object path */
+  photoPath: string;
   /** @nullable */
   homeCountry: string | null;
   onboardingComplete: boolean;
   issuedOn: string;
 }
+
+export type ProfileInputPhotoPath = typeof ProfileInputPhotoPath[keyof typeof ProfileInputPhotoPath];
+
+
+export const ProfileInputPhotoPath = {
+  default: 'default',
+  none: 'none',
+} as const;
 
 export interface ProfileInput {
   /**
@@ -23,12 +33,44 @@ export interface ProfileInput {
      * @maxLength 40
      */
   name?: string;
+  photoPath?: ProfileInputPhotoPath;
   /**
      * @minLength 2
      * @maxLength 2
      */
   homeCountry?: string;
   onboardingComplete?: boolean;
+}
+
+export type PhotoUploadInputContentType = typeof PhotoUploadInputContentType[keyof typeof PhotoUploadInputContentType];
+
+
+export const PhotoUploadInputContentType = {
+  'image/jpeg': 'image/jpeg',
+  'image/png': 'image/png',
+  'image/webp': 'image/webp',
+} as const;
+
+export interface PhotoUploadInput {
+  contentType: PhotoUploadInputContentType;
+  /**
+     * @minimum 1
+     * @maximum 5242880
+     */
+  size: number;
+}
+
+export interface PhotoUpload {
+  uploadURL: string;
+  objectPath: string;
+}
+
+export interface PhotoSelection {
+  /**
+     * @minLength 1
+     * @maxLength 200
+     */
+  objectPath: string;
 }
 
 export interface Country {

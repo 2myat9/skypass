@@ -15,6 +15,7 @@ export const HealthCheckResponse = zod.object({
 
 export const GetProfileResponse = zod.object({
   "name": zod.string(),
+  "photoPath": zod.string().describe('default, none, or a private uploaded object path'),
   "homeCountry": zod.string().nullable(),
   "onboardingComplete": zod.boolean(),
   "issuedOn": zod.string()
@@ -31,15 +32,54 @@ export const updateProfileBodyHomeCountryMax = 2;
 
 export const UpdateProfileBody = zod.object({
   "name": zod.string().min(updateProfileBodyNameMin).max(updateProfileBodyNameMax).optional(),
+  "photoPath": zod.enum(['default', 'none']).optional(),
   "homeCountry": zod.string().min(updateProfileBodyHomeCountryMin).max(updateProfileBodyHomeCountryMax).optional(),
   "onboardingComplete": zod.boolean().optional()
 })
 
 export const UpdateProfileResponse = zod.object({
   "name": zod.string(),
+  "photoPath": zod.string().describe('default, none, or a private uploaded object path'),
   "homeCountry": zod.string().nullable(),
   "onboardingComplete": zod.boolean(),
   "issuedOn": zod.string()
+})
+
+
+export const GetProfilePhotoResponse = zod.unknown()
+
+
+export const saveProfilePhotoBodyObjectPathMin = 1;
+export const saveProfilePhotoBodyObjectPathMax = 200;
+
+
+
+export const SaveProfilePhotoBody = zod.object({
+  "objectPath": zod.string().min(saveProfilePhotoBodyObjectPathMin).max(saveProfilePhotoBodyObjectPathMax)
+})
+
+export const SaveProfilePhotoResponse = zod.object({
+  "name": zod.string(),
+  "photoPath": zod.string().describe('default, none, or a private uploaded object path'),
+  "homeCountry": zod.string().nullable(),
+  "onboardingComplete": zod.boolean(),
+  "issuedOn": zod.string()
+})
+
+
+export const requestProfilePhotoUploadBodySizeMin = 1;
+export const requestProfilePhotoUploadBodySizeMax = 5242880;
+
+
+
+export const RequestProfilePhotoUploadBody = zod.object({
+  "contentType": zod.enum(['image/jpeg', 'image/png', 'image/webp']),
+  "size": zod.int().min(requestProfilePhotoUploadBodySizeMin).max(requestProfilePhotoUploadBodySizeMax)
+})
+
+export const RequestProfilePhotoUploadResponse = zod.object({
+  "uploadURL": zod.string(),
+  "objectPath": zod.string()
 })
 
 

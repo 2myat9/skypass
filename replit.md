@@ -38,6 +38,8 @@ airport-based flight logging, country stamps, and year-by-year travel statistics
 ## Product rules
 
 - The app was made for Bee; the name is editable on the welcome page and in settings.
+- The supplied illustration is the default passport portrait. Settings can upload a private replacement, remove the photo, or restore the default; photo choices sync across devices.
+- Photo uploads use App Storage, not database blobs or local disk. Preserve existing Clerk authentication and enforce account ownership for uploads and image serving.
 - The user explicitly chose cross-device synchronization.
 - The app background must look consistent everywhere, following the dotted notebook texture.
 - Every fresh site open or refresh starts the five-paper swipe-away opening, revealing the H2B33 passport and zooming out before entering the app. Do not remember completion across reloads.

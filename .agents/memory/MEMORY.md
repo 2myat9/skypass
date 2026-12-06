@@ -1,1 +1,2 @@
 - [Codegen dependency compatibility](codegen-dependencies.md) — cross-spawn major upgrades can break Orval’s execa import.
+- [App Storage SDK compatibility](object-storage-compatibility.md) — newer Google SDK majors can break Replit sidecar project-ID handling; verify real uploads before upgrading.

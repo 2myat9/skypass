@@ -6,6 +6,7 @@ import type { z } from "zod/v4";
 export const passportProfiles = pgTable("passport_profiles", {
   userId: text("user_id").primaryKey(),
   name: text("name").notNull().default("Bee"),
+  photoPath: text("photo_path").notNull().default("default"),
   homeCountry: text("home_country"),
   onboardingComplete: boolean("onboarding_complete").notNull().default(false),
   issuedOn: date("issued_on", { mode: "string" }).notNull().default(sql`CURRENT_DATE`),

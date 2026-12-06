@@ -3,6 +3,7 @@ import { useClerk } from "@clerk/react";
 import { useUpdateProfile } from "@workspace/api-client-react";
 import { BackButton, Candy, Chip, ErrorState, MacWindow, Skel } from "../components/ui";
 import { CountryList } from "../components/pickers";
+import ProfilePhotoSettings from "../components/ProfilePhotoSettings";
 import { errMsg, useCountryMap, useInvalidatePassport, useProfile } from "../lib/queries";
 
 export default function Settings() {
@@ -33,6 +34,7 @@ export default function Settings() {
     <main className="screen screen-enter">
       <div style={{ display: "flex", alignItems: "center", gap: 14 }}><BackButton href="/passport" /><Chip>settings</Chip></div>
       <h1 className="h1">passport details</h1>
+      <ProfilePhotoSettings photoPath={profile.data.photoPath} name={profile.data.name} />
       <label style={{ display: "flex", flexDirection: "column", gap: 6 }}>
         <span className="field-label">name on passport</span>
         <span className="field-box" style={{ cursor: "text" }}><input value={name} maxLength={40} onChange={(e) => setName(e.target.value)} data-testid="input-name" /></span>

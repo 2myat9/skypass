@@ -37,6 +37,48 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Profile" }
+  /passport/profile/photo:
+    get:
+      operationId: getProfilePhoto
+      responses:
+        "200":
+          description: Current account's private uploaded portrait
+          content:
+            image/jpeg:
+              schema: { type: string, format: binary }
+        "401": { description: Sign in required }
+        "404": { description: No uploaded portrait }
+    post:
+      operationId: saveProfilePhoto
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PhotoSelection" }
+      responses:
+        "200":
+          description: Validated and saved portrait
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Profile" }
+        "400": { description: Invalid image or upload }
+        "401": { description: Sign in required }
+  /passport/profile/photo/upload-url:
+    post:
+      operationId: requestProfilePhotoUpload
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PhotoUploadInput" }
+      responses:
+        "200":
+          description: Private temporary upload destination
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PhotoUpload" }
+        "400": { description: Unsupported image or size }
+        "401": { description: Sign in required }
   /passport/countries:
     get:
       operationId: listCountries
@@ -155,9 +197,10 @@ components:
         status: { type: string }
     Profile:
       type: object
-      required: [name, homeCountry, onboardingComplete, issuedOn]
+      required: [name, homeCountry, onboardingComplete, issuedOn, photoPath]
       properties:
         name: { type: string }
+        photoPath: { type: string, description: "default, none, or a private uploaded object path" }
         homeCountry: { type: ["string", "null"] }
         onboardingComplete: { type: boolean }
         issuedOn: { type: string }
@@ -165,8 +208,26 @@ components:
       type: object
       properties:
         name: { type: string, minLength: 1, maxLength: 40 }
+        photoPath: { type: string, enum: [default, none] }
         homeCountry: { type: string, minLength: 2, maxLength: 2 }
         onboardingComplete: { type: boolean }
+    PhotoUploadInput:
+      type: object
+      required: [contentType, size]
+      properties:
+        contentType: { type: string, enum: [image/jpeg, image/png, image/webp] }
+        size: { type: integer, minimum: 1, maximum: 5242880 }
+    PhotoUpload:
+      type: object
+      required: [uploadURL, objectPath]
+      properties:
+        uploadURL: { type: string }
+        objectPath: { type: string }
+    PhotoSelection:
+      type: object
+      required: [objectPath]
+      properties:
+        objectPath: { type: string, minLength: 1, maxLength: 200 }
     Country:
       type: object
       required: [code, name, continent]
