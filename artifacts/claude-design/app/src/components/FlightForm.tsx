@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { usePreviewFlight, getPreviewFlightQueryKey, type Airport, type Flight, type FlightInput } from "@workspace/api-client-react";
 import { AirportSheet } from "./pickers";
 import { Candy, MacWindow, Skel } from "./ui";
@@ -10,10 +10,13 @@ export function FlightForm({ initial, submitLabel, busy, error, onSubmit, homeCo
   const [to, setTo] = useState<Airport | null>(initial?.toAirport ?? null);
   const [date, setDate] = useState(initial?.date?.slice(0, 10) ?? todayYmd());
   const [picking, setPicking] = useState<"from" | "to" | null>(null);
+  const futureDateHintId = useId();
+  const today = todayYmd();
+  const isFutureDate = /^\d{4}-\d{2}-\d{2}$/.test(date) && date > today;
   const params = { from: from?.code ?? "", to: to?.code ?? "" };
   const ready = !!from && !!to && from.code !== to.code;
   const prev = usePreviewFlight(params, { query: { enabled: ready, queryKey: getPreviewFlightQueryKey(params), staleTime: Infinity } });
-  const valid = ready && /^\d{4}-\d{2}-\d{2}$/.test(date) && date >= "1900-01-01" && date <= todayYmd();
+  const valid = ready && /^\d{4}-\d{2}-\d{2}$/.test(date) && date >= "1900-01-01" && date <= today;
 
   const box = (side: "from" | "to", a: Airport | null) => (
     <button type="button" className={"field-box" + (picking === side ? " active" : "")} onClick={() => setPicking(side)} data-testid={"button-pick-" + side}>
@@ -43,7 +46,7 @@ export function FlightForm({ initial, submitLabel, busy, error, onSubmit, homeCo
         <span className="field-label">landed on</span>
         <span className="field-box" style={{ cursor: "text" }}>
           <CalendarIcon />
-          <input type="date" value={date} min="1900-01-01" max={todayYmd()} onChange={(e) => setDate(e.target.value)} required data-testid="input-date" />
+          <input type="date" value={date} min="1900-01-01" max={today} onChange={(e) => setDate(e.target.value)} aria-invalid={isFutureDate || undefined} aria-describedby={isFutureDate ? futureDateHintId : undefined} required data-testid="input-date" />
         </span>
         <span style={{ fontSize: 12, color: "var(--muted)" }}>use the arrival date — that's the day on the stamp.</span>
       </label>
@@ -67,6 +70,7 @@ export function FlightForm({ initial, submitLabel, busy, error, onSubmit, homeCo
       )}
       {error && <span className="err-text" role="alert">{error}</span>}
       <Candy type="submit" disabled={!valid || busy} data-testid="button-submit-flight">{busy ? "stamping…" : submitLabel}</Candy>
+      {isFutureDate && <p id={futureDateHintId} role="status" data-testid="text-future-flight-hint" style={{ margin: 0, fontSize: 12, lineHeight: 1.5, color: "var(--muted)", textAlign: "center" }}>let's not get too excited 😉 you can only add past flights in your passport</p>}
       {picking && <AirportSheet title={picking === "from" ? "departing_from" : "arriving_at"} exclude={picking === "from" ? to?.code : from?.code} onClose={() => setPicking(null)} onPick={(a) => { if (picking === "from") setFrom(a); else setTo(a); setPicking(null); }} />}
     </form>
   );
