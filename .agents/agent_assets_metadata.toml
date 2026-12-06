@@ -14,3 +14,17 @@ mtime_ms = 1796542851113
 storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:99229ed9-9a46-4373-8fa6-ce050c625516/539f1e1f-3812-402a-ba29-b270b42d3bf1/897cb36b-f0c5-452e-8e95-352c93b1190a"
 storage_version_token = "1796542878254288"
 content_type = "image/png"
+
+[[outputs]]
+id = "B2ZNLI2teNpDgJCSzv95c"
+uri = "file://artifacts/claude-design/public/skypass-preview.png"
+type = "image"
+title = "skypass — Official Preview"
+description = "1200 × 630 PNG. Updated to “skypass” and “a little passport. a world of memories.” with only “world” highlighted. Configured as the app’s Open Graph and social-sharing image."
+logical_id = "c417df80-16ca-4048-be61-b79bc998d3e1"
+content_hash = "sha256:61aa1c4c0abb29662cb027736ef4340a96b1d6bcfa3a4ea7b53fb9d21b38ba9d"
+size = 140083
+mtime_ms = 1796543415498
+storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:99229ed9-9a46-4373-8fa6-ce050c625516/c417df80-16ca-4048-be61-b79bc998d3e1/404c1b63-0e82-42b1-b6fe-cbed9e7ed7e6"
+storage_version_token = "1796543477917526"
+content_type = "image/png"
