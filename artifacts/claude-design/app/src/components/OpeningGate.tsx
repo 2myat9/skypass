@@ -1,13 +1,7 @@
 import { useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
 import { useUser } from "@clerk/react";
-import { useLocation } from "wouter";
-
-export function openingDestination(path: string, signedIn: boolean): string | null {
-  // Clerk owns these URLs, including OAuth/email-verification sub-paths.
-  // Never replace an in-progress sign-in callback with the welcome page.
-  if (/^\/sign-(?:in|up)(?:\/|$)/.test(path)) return null;
-  return signedIn ? "/home" : "/";
-}
+import { useLocation, useSearch } from "wouter";
+import { isSignupCallback, isSignupReturn, openingDestination, SIGNUP_COMPLETE_PARAM } from "../lib/openingEntry";
 
 export default function OpeningGate({ children, Intro }: {
   children: ReactNode;
@@ -15,19 +9,35 @@ export default function OpeningGate({ children, Intro }: {
 }) {
   const { isLoaded, isSignedIn } = useUser();
   const [location, navigate] = useLocation();
+  const search = useSearch();
+  const [signupReturn] = useState(() => isSignupReturn(location, search));
   const initialPath = useRef(location);
   const routed = useRef(false);
   const content = useRef<HTMLDivElement>(null);
-  const [finished, setFinished] = useState(false);
+  const [finished, setFinished] = useState(() => signupReturn || isSignupCallback(location));
   const [prepared, setPrepared] = useState(false);
 
   useEffect(() => {
     if (!isLoaded || routed.current) return;
     routed.current = true;
-    const destination = openingDestination(initialPath.current, !!isSignedIn);
+    if (signupReturn && !isSignedIn) setFinished(false);
+    const destination = signupReturn && isSignedIn
+      ? "/onboarding"
+      : openingDestination(initialPath.current, !!isSignedIn);
     if (destination !== null) navigate(destination, { replace: true });
     setPrepared(true);
-  }, [isLoaded, isSignedIn, navigate]);
+  }, [isLoaded, isSignedIn, navigate, signupReturn]);
+
+  useEffect(() => {
+    if (!isLoaded || !isSignupReturn(location, search)) return;
+    // A callback can finish through SPA navigation while an intro is mounted.
+    if (isSignedIn) setFinished(true);
+    // Consume after Clerk's handshake, on both full-page and SPA returns.
+    // No persistent flag: the next ordinary refresh must replay the papers.
+    const url = new URL(window.location.href);
+    url.searchParams.delete(SIGNUP_COMPLETE_PARAM);
+    window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
+  }, [isLoaded, isSignedIn, location, search]);
 
   const canEnter = finished && prepared;
   useEffect(() => {

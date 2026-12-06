@@ -28,3 +28,17 @@ mtime_ms = 1796544116121
 storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:99229ed9-9a46-4373-8fa6-ce050c625516/c417df80-16ca-4048-be61-b79bc998d3e1/d5ce63d5-1b15-4c77-a958-f6f238ad0d6c"
 storage_version_token = "1796544142872792"
 content_type = "image/png"
+
+[[outputs]]
+id = "9oiKBiz-K91GbyoZUW2_N"
+uri = "file://generated-artifacts/skypass-hey-bee-welcome.png"
+type = "image"
+title = "Skypass — hey, Bee! welcome page"
+description = "Full-page mobile screenshot of the current welcome page. PNG, 780 × 1776 pixels."
+logical_id = "0621212e-7b79-4369-8efc-963b39bdceac"
+content_hash = "sha256:cea1cbe7576934e3f3aecaa11693822cdb5d4916378b62f7362d7c7bac8a1ba2"
+size = 200539
+mtime_ms = 1796553097621
+storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:99229ed9-9a46-4373-8fa6-ce050c625516/0621212e-7b79-4369-8efc-963b39bdceac/673fd34e-680e-4494-9222-c139b6aaa662"
+storage_version_token = "1796553164671325"
+content_type = "image/png"

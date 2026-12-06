@@ -1,8 +1,10 @@
 import { SignIn, SignUp } from "@clerk/react";
 import { MiniCover } from "../components/PassportCover";
 import { getPendingName } from "../lib/pending";
+import { signupReturnUrl } from "../lib/openingEntry";
 
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
+const signupRedirect = signupReturnUrl(basePath);
 
 export default function AuthPage({ mode }: { mode: "in" | "up" }) {
   const name = getPendingName();
@@ -17,8 +19,8 @@ export default function AuthPage({ mode }: { mode: "in" | "up" }) {
       </div>
       <div style={{ width: "100%", display: "flex", justifyContent: "center" }}>
         {mode === "up"
-          ? <SignUp routing="path" path={basePath + "/sign-up"} signInUrl={basePath + "/sign-in"} fallbackRedirectUrl={basePath + "/onboarding"} />
-          : <SignIn routing="path" path={basePath + "/sign-in"} signUpUrl={basePath + "/sign-up"} fallbackRedirectUrl={basePath + "/home"} />}
+          ? <SignUp routing="path" path={basePath + "/sign-up"} signInUrl={basePath + "/sign-in"} forceRedirectUrl={signupRedirect} fallbackRedirectUrl={signupRedirect} />
+          : <SignIn routing="path" path={basePath + "/sign-in"} signUpUrl={basePath + "/sign-up"} signUpForceRedirectUrl={signupRedirect} fallbackRedirectUrl={basePath + "/home"} />}
       </div>
     </main>
   );
