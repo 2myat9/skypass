@@ -39,6 +39,7 @@ airport-based flight logging, country stamps, and year-by-year travel statistics
 
 - The app was made for Bee; the name is editable on the welcome page and in settings.
 - The user explicitly chose cross-device synchronization.
+- The app background must look consistent everywhere, following the dotted notebook texture.
 - Each arrival abroad earns a stamp. Home is excluded from countries and arrival
   stamps; departing home adds a small departure stamp.
 - Distance is an approximate great-circle calculation, not a recorded flight path.

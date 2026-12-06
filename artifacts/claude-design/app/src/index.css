@@ -24,13 +24,22 @@
 
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
+/* Paint the paper once, on the full-page canvas, so app edges, safe areas,
+   and short/long pages all share the same color and uninterrupted dot grid. */
+html {
+  min-height: 100%;
+  color-scheme: light;
+  background-color: var(--paper);
+  background-image: radial-gradient(rgba(92,72,40,0.24) 1.1px, transparent 1.6px);
+  background-size: 22px 22px;
+  background-position: 11px 11px;
+}
 body {
+  min-height: 100dvh;
   font-family: var(--sans);
   letter-spacing: -0.03em;
   color: var(--ink);
-  background-color: #e9dfca;
-  background-image: radial-gradient(rgba(92,72,40,0.18) 1.1px, rgba(0,0,0,0) 1.6px);
-  background-size: 22px 22px;
+  background: transparent;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -46,11 +55,7 @@ a:hover { color: #123f91; }
   min-height: 100dvh;
   margin: 0 auto;
   overflow-x: hidden;
-  background-color: var(--paper);
-  background-image: radial-gradient(rgba(92,72,40,0.24) 1.1px, rgba(0,0,0,0) 1.6px), linear-gradient(180deg, rgba(255,255,255,0.35), rgba(160,130,80,0.08));
-  background-size: 22px 22px, 100% 100%;
-  background-position: 11px 11px, 0 0;
-  box-shadow: 0 0 0 1px rgba(27,23,18,0.08), 0 30px 80px rgba(60,40,10,0.18);
+  background: transparent;
 }
 .screen { min-height: 100dvh; display: flex; flex-direction: column; padding: 28px 24px 30px; gap: 20px; }
 .screen.with-nav { padding-bottom: 112px; }
