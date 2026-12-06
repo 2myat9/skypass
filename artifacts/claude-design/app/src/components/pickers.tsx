@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useSearchAirports, getSearchAirportsQueryKey, type Airport, type Country } from "@workspace/api-client-react";
 import { MacWindow, Skel, Candy } from "./ui";
 import { CloseIcon, SearchIcon } from "./icons";
+import { useVisibleViewport } from "../lib/useVisibleViewport";
 
 function useDebounced(v: string, ms = 220) {
   const [d, setD] = useState(v);
@@ -15,20 +17,31 @@ export function AirportSheet({ title, onPick, onClose, exclude }: { title: strin
   const params = { q: dq };
   const res = useSearchAirports(params, { query: { enabled: dq.length >= 2, queryKey: getSearchAirportsQueryKey(params), staleTime: 60_000 } });
   const inputRef = useRef<HTMLInputElement>(null);
-  useEffect(() => { inputRef.current?.focus(); const k = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); }; window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, [onClose]);
+  const viewportRef = useVisibleViewport();
+  useEffect(() => {
+    const previousFocus = document.activeElement as HTMLElement | null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    inputRef.current?.focus({ preventScroll: true });
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      previousFocus?.focus({ preventScroll: true });
+    };
+  }, []);
+  useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); }; window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, [onClose]);
   const list = (res.data ?? []).filter((a) => a.code !== exclude);
-  return (
-    <div className="overlay" onClick={onClose}>
-      <div role="dialog" aria-modal="true" aria-label={title} className="sheet" onClick={(e) => e.stopPropagation()}>
-        <MacWindow title={title} bodyStyle={{ maxHeight: "min(560px, calc(100dvh - 90px))" }}>
-          <div style={{ padding: 12, display: "flex", gap: 8, alignItems: "center", borderBottom: "1px solid #efe8da" }}>
-            <label className="search-box" style={{ flex: 1 }}>
+  return createPortal(
+    <div ref={viewportRef} className="overlay airport-overlay" onClick={onClose}>
+      <div role="dialog" aria-modal="true" aria-label={title} className="sheet airport-sheet" onClick={(e) => e.stopPropagation()}>
+        <MacWindow title={title}>
+          <div style={{ padding: 12, display: "flex", flexShrink: 0, gap: 8, alignItems: "center", borderBottom: "1px solid #efe8da" }}>
+            <label className="search-box" style={{ flex: 1, minWidth: 0 }}>
               <SearchIcon />
-              <input ref={inputRef} value={q} onChange={(e) => setQ(e.target.value)} placeholder="city, airport or code" aria-label="search airports" data-testid="input-airport-search" />
+              <input ref={inputRef} value={q} onChange={(e) => setQ(e.target.value)} placeholder="city, airport or code" aria-label="search airports" autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} data-testid="input-airport-search" />
             </label>
             <button type="button" onClick={onClose} aria-label="close" className="candy candy-silver round-btn"><span aria-hidden="true" className="candy-shine" /><CloseIcon /></button>
           </div>
-          <div style={{ overflowY: "auto", flex: 1 }}>
+          <div className="airport-results">
             {dq.length < 2 ? (
               <p style={{ margin: 0, padding: "22px 18px", fontSize: 14, color: "var(--muted)", lineHeight: 1.5 }}>type two letters — try <b>bkk</b>, <b>tokyo</b> or <b>heathrow</b>.</p>
             ) : res.isLoading ? (
@@ -49,7 +62,8 @@ export function AirportSheet({ title, onPick, onClose, exclude }: { title: strin
           </div>
         </MacWindow>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
 
