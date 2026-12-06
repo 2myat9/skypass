@@ -114,8 +114,8 @@ export function PassportBook({ profile, flights, stats, homeName, newestId }: { 
           <div aria-hidden="true" style={{ position: "absolute", top: 4, left: 2, width: 322, height: 456, borderRadius: "4px 14px 14px 4px", backgroundColor: "#ede3cf", border: "1px solid rgba(27,23,18,0.14)" }} />
           <div style={{ position: "absolute", inset: 0, borderRadius: "4px 14px 14px 4px", backgroundColor: "#fbf6ea", backgroundImage: "repeating-radial-gradient(circle at 50% 50%, rgba(42,89,209,0.05) 0 1px, rgba(0,0,0,0) 1px 8px)", border: "1px solid rgba(27,23,18,0.2)", boxShadow: "inset 10px 0 14px -10px rgba(60,40,10,0.25)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 14, padding: 28, textAlign: "center", zIndex: 0 }}>
             <div style={{ width: 116, height: 116, borderRadius: "50%", border: "2px dashed rgba(27,23,18,0.3)", display: "flex", alignItems: "center", justifyContent: "center", color: "#5d5446" }}><Plane size={40} strokeWidth={1.4} /></div>
-            <span style={{ fontSize: 22, fontWeight: 500, lineHeight: 1.2 }}>{pages.length ? "every stamp so far." : "no stamps yet."}</span>
-            <span style={{ fontSize: 14, lineHeight: 1.5, color: "#5d5446" }}>{pages.length ? "plenty of blank pages left. where to next?" : "log a trip abroad and the first stamp lands here."}</span>
+            <span style={{ fontSize: 22, fontWeight: 500, lineHeight: 1.2 }}>where to next?</span>
+            <span style={{ fontSize: 14, lineHeight: 1.5, color: "#5d5446" }}>life is short. book that flight.</span>
             <Link href="/flights/new?from=passport" className="candy candy-blue md" style={{ marginTop: 6, position: "relative", zIndex: 60 }} data-testid="link-log-flight-book"><span aria-hidden="true" className="candy-shine" /><PlusIcon size={16} />log a flight</Link>
           </div>
           {sheets.map((n, i) => page(n, i))}

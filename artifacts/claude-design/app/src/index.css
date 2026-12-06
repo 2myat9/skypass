@@ -83,7 +83,7 @@ a:hover { color: #123f91; }
 .candy-silver { border: 1px solid #626262; color: var(--ink); background-image: linear-gradient(#fbfbfb 0%, #ededed 42%, #e4e4e4 100%); box-shadow: 0 10px 24px rgba(40,30,10,0.12), inset 0 -2px 0 rgba(0,0,0,0.06); text-shadow: 0 1px 0 rgba(255,255,255,0.8); }
 .candy-silver:hover { color: var(--ink); }
 .candy-danger { border: 1px solid #8f1c33; color: #fff7f3; background-image: linear-gradient(#f39aa8 0%, #e2566f 45%, #c93556 100%); box-shadow: 0 10px 24px rgba(40,30,10,0.16), inset 0 -2px 0 rgba(80,0,20,0.2); text-shadow: 0 1px 0 rgba(80,0,20,0.3); }
-.candy-shine { position: absolute; top: 4px; left: 16px; right: 16px; height: 14px; border-radius: 9999px; background-image: linear-gradient(rgba(255,255,255,0.95), rgba(255,255,255,0)); pointer-events: none; }
+.candy-shine { position: absolute; top: 4px; left: 16px; right: 16px; height: 14px; border-radius: 9999px; background-image: linear-gradient(rgba(255,255,255,0.95), rgba(255,255,255,0)); opacity: .4; filter: blur(.5px); pointer-events: none; }
 .candy-silver .candy-shine { background-image: linear-gradient(rgba(255,255,255,1), rgba(255,255,255,0)); }
 .candy-danger .candy-shine { background-image: linear-gradient(rgba(255,255,255,0.6), rgba(255,255,255,0)); }
 .candy > svg, .candy > .lbl { position: relative; }
