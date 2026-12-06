@@ -255,7 +255,8 @@ export default function LaunchIntro({ onComplete }: { onComplete: () => void }) 
     if (el.hasPointerCapture(e.pointerId)) el.releasePointerCapture(e.pointerId);
     const dist = Math.hypot(d.dx, d.dy);
     const speed = Math.hypot(d.vx, d.vy);
-    const threshold = Math.min(120, window.innerWidth * 0.26);
+    // Mouse drags need only a small nudge; keep the existing touch threshold.
+    const threshold = e.pointerType === "mouse" ? 18 : Math.min(120, window.innerWidth * 0.26);
     if (dist < 6 && e.type === "pointerup") { snapBack(el, idx); return; } // taps handled by click
     if (e.type === "pointerup" && (dist > threshold || (speed > 0.55 && dist > 24))) {
       el.style.transition = "none";
