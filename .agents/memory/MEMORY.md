@@ -1,0 +1,1 @@
+- [Codegen dependency compatibility](codegen-dependencies.md) — cross-spawn major upgrades can break Orval’s execa import.

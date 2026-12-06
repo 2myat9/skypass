@@ -1,45 +1,56 @@
-# [Project name]
+# Sky Passport
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A mobile-first personal travel passport, with an editable introduction name,
+airport-based flight logging, country stamps, and year-by-year travel statistics.
 
-## Run & Operate
+## Run & operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
-- `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+- `artifacts/claude-design: web` serves the working app at `/`.
+- `artifacts/api-server: API Server` serves `/api`.
+- `pnpm run typecheck` checks all packages.
+- `pnpm --filter @workspace/api-spec run codegen` regenerates API hooks and validators.
+- `pnpm --filter @workspace/db run push` applies development schema changes.
+- Calculation tests:
+  `pnpm --filter @workspace/api-server exec esbuild src/lib/travel.test.ts --bundle --platform=node --format=esm --outfile=../../generated-artifacts/travel.test.mjs`
+  then `node --test generated-artifacts/travel.test.mjs`.
 
-## Stack
+## Source designs and working app
 
-- pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- Preserve `artifacts/claude-design/index.html`, the original self-contained design board.
+- Working frontend: `artifacts/claude-design/app/index.html` and `app/src/`.
+- Vite's root is `app`; assets are in the artifact's `public/`; builds go to `dist/public`.
+- `python scripts/extract-passport-designs.py` decodes the board into readable
+  HTML references in ignored `generated-artifacts/design-reference/` and preserves font licenses.
+- Match the supplied onboarding, passport, stamps, buttons, page flipping, and stats.
 
-## Where things live
+## Authentication and persistence
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- Replit-managed Clerk; web API calls use session cookies, not manually attached tokens.
+- Every profile and flight query is scoped to the authenticated Clerk identity.
+- PostgreSQL/Drizzle schema: `lib/db/src/schema/passport.ts`.
+- Contract: `lib/api-spec/openapi.yaml`.
+- API: `artifacts/api-server/src/routes/passport.ts`.
+- Never insert example flights into actual user passports.
+- Arrival dates remain calendar strings (`YYYY-MM-DD`), not timestamps.
+- Development and published Clerk environments have separate account stores.
+- Publish applies managed production schema changes. Never add startup DDL.
 
-## Architecture decisions
+## Product rules
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- The app was made for Bee; the name is editable on the welcome page and in settings.
+- The user explicitly chose cross-device synchronization.
+- Each arrival abroad earns a stamp. Home is excluded from countries and arrival
+  stamps; departing home adds a small departure stamp.
+- Distance is an approximate great-circle calculation, not a recorded flight path.
+- Air time is estimated as distance at 800 km/h plus 30 minutes per flight.
+- Countries are distinct non-home arrival countries; cities are distinct endpoint cities.
+- A year's new countries exclude destinations visited in prior years.
+- Saves, edits, deletes, and home-country changes must update passport and stats.
+- Refetch across devices without overwriting open forms.
 
-## Product
+## Geography
 
-_Describe the high-level user-facing capabilities of this app once they exist._
-
-## User preferences
-
-_Populate as you build — explicit user instructions worth remembering across sessions._
-
-## Gotchas
-
-_Populate as you build — sharp edges, "always run X before Y" rules._
-
-## Pointers
-
-- See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
+- Bundled reference data: roughly 9,000 IATA airports, 250 countries and territories.
+- Sources and attribution: `artifacts/api-server/src/data/README.md`.
+- Refresh with `python scripts/import-passport-geography.py`.
+- No paid airport or flight service is required for manual flight logging.
