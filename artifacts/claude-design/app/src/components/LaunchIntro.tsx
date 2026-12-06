@@ -64,9 +64,9 @@ function PaperBody({ i }: { i: number }) {
     <div className="li-lined" style={{ height: "100%", padding: "18px 16px", position: "relative" }}>
       <span className="li-tape" />
       <div style={{ fontSize: 20, fontWeight: 600, marginBottom: 6 }}>packing list</div>
-      {["charger (the long one)", "socks, more than you think", "a pen for the forms", "room for snacks to bring back", "heated eye patches"].map((t, k) => (
-        <div key={t} style={{ display: "flex", alignItems: "center", gap: 8, height: 26, fontSize: 14, color: "var(--ink-2)" }}>
-          <span style={{ width: 12, height: 12, flexShrink: 0, border: "1.4px solid var(--ink-2)", borderRadius: 3, display: "grid", placeItems: "center" }}>
+      {["charger (the long one)", "socks, more than you think", "face wash (don't forget this time)", "room for snacks to bring back", "heated eye patches"].map((t, k) => (
+        <div key={t} style={{ display: "flex", alignItems: "flex-start", gap: 8, minHeight: 26, lineHeight: "26px", fontSize: 14, color: "var(--ink-2)" }}>
+          <span style={{ width: 12, height: 12, marginTop: 7, flexShrink: 0, border: "1.4px solid var(--ink-2)", borderRadius: 3, display: "grid", placeItems: "center" }}>
             {k < 3 && <svg width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 5.5l2.5 2.5 4.5-6" fill="none" stroke="#1d5fd1" strokeWidth="1.8" strokeLinecap="round" /></svg>}
           </span>
           <span style={{ textDecoration: k < 3 ? "line-through" : "none", textDecorationColor: "rgba(29,95,209,0.6)" }}>{t}</span>
