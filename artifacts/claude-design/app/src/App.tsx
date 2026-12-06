@@ -9,6 +9,8 @@ import { queryClient } from "./lib/queryClient";
 import { clearPendingName, getPendingName } from "./lib/pending";
 import { useInvalidatePassport, useProfile } from "./lib/queries";
 import { ErrorState, Skel } from "./components/ui";
+import OpeningGate from "./components/OpeningGate";
+import LaunchIntro from "./components/LaunchIntro";
 import Welcome from "./pages/Welcome";
 import AuthPage from "./pages/Auth";
 import Onboarding from "./pages/Onboarding";
@@ -180,8 +182,10 @@ function ClerkProviderWithRoutes() {
     >
       <QueryClientProvider client={queryClient}>
         <ClerkQueryClientCacheInvalidator />
-        <PendingNameSync />
-        <div className="app-shell"><AppRoutes /></div>
+        <OpeningGate Intro={LaunchIntro}>
+          <PendingNameSync />
+          <div className="app-shell"><AppRoutes /></div>
+        </OpeningGate>
       </QueryClientProvider>
     </ClerkProvider>
   );

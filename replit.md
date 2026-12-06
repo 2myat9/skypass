@@ -40,6 +40,8 @@ airport-based flight logging, country stamps, and year-by-year travel statistics
 - The app was made for Bee; the name is editable on the welcome page and in settings.
 - The user explicitly chose cross-device synchronization.
 - The app background must look consistent everywhere, following the dotted notebook texture.
+- Every fresh site open or refresh starts the five-paper swipe-away opening, revealing the H2B33 passport and zooming out before entering the app. Do not remember completion across reloads.
+- After the opening, signed-out visitors enter the welcome/onboarding page; signed-in users enter their home page. Keep the existing account-setup and sign-in callback handling intact.
 - Each arrival abroad earns a stamp. Home is excluded from countries and arrival
   stamps; departing home adds a small departure stamp.
 - Distance is an approximate great-circle calculation, not a recorded flight path.

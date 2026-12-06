@@ -20,6 +20,7 @@
   --danger: #b4233f;
   --mono: 'Geist Mono', ui-monospace, monospace;
   --sans: Inter, system-ui, sans-serif;
+  --notebook-texture: radial-gradient(rgba(92,72,40,0.24) 1.1px, transparent 1.6px);
 }
 
 * { box-sizing: border-box; }
@@ -30,7 +31,7 @@ html {
   min-height: 100%;
   color-scheme: light;
   background-color: var(--paper);
-  background-image: radial-gradient(rgba(92,72,40,0.24) 1.1px, transparent 1.6px);
+  background-image: var(--notebook-texture);
   background-size: 22px 22px;
   background-position: 11px 11px;
 }
@@ -59,6 +60,7 @@ a:hover { color: #123f91; }
 }
 .screen { min-height: 100dvh; display: flex; flex-direction: column; padding: 28px 24px 30px; gap: 20px; }
 .screen.with-nav { padding-bottom: 112px; }
+.opening-session-loading { position: fixed; inset: 0; z-index: 120; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; background-color: var(--paper); background-image: var(--notebook-texture); background-size: 22px 22px; background-position: 11px 11px; }
 .screen-enter { animation: screenIn .45s cubic-bezier(.2,.7,.2,1) both; }
 @keyframes screenIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
